@@ -1,7 +1,7 @@
-ARG MULTICA_VERSION=v0.3.6
+ARG MULTICA_VERSION=v0.3.29
 FROM ghcr.io/multica-ai/multica-backend:${MULTICA_VERSION}
 
-ARG CLAUDE_CODE_VERSION=2.1.150
+ARG CLAUDE_CODE_VERSION=2.1.197
 
 LABEL org.opencontainers.image.title="Multica Claude Runtime"
 LABEL org.opencontainers.image.description="Claude Code-first Multica daemon runtime image for Kubernetes-hosted agents"
