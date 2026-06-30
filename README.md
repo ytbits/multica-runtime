@@ -10,11 +10,11 @@ The Codex image is a Multica daemon runtime for self-hosted Multica backends.
 
 - Dockerfile: `docker/codex.Dockerfile`
 - Entrypoint: `docker/codex-entrypoint.sh`
-- Base image: `ghcr.io/multica-ai/multica-backend:v0.3.6`
-- Codex CLI: `@openai/codex@0.133.0`
+- Base image: `ghcr.io/multica-ai/multica-backend:v0.3.29`
+- Codex CLI: `@openai/codex@0.142.4`
 - Runtime sandbox package: Alpine `bubblewrap`
 - GitHub CLI package: Alpine `github-cli`
-- Published tag: `ghcr.io/<owner>/multica-runtime-codex:v0.3.6-codex-0.133.0-r3`
+- Published tag: `ghcr.io/<owner>/multica-runtime-codex:v0.3.29-codex-0.142.4-r1`
 
 The image runs as the non-root `multica` user, keeps `multica` and `codex` on `PATH`, and prepares writable runtime state under:
 
@@ -26,7 +26,7 @@ This repository intentionally does not include Kubernetes manifests yet. Runtime
 #### Build
 
 ```sh
-docker build -f docker/codex.Dockerfile -t ghcr.io/tengyue4/multica-runtime-codex:v0.3.6-codex-0.133.0-r3 .
+docker build -f docker/codex.Dockerfile -t ghcr.io/tengyue4/multica-runtime-codex:v0.3.29-codex-0.142.4-r1 .
 ```
 
 #### Smoke Tests
@@ -34,31 +34,31 @@ docker build -f docker/codex.Dockerfile -t ghcr.io/tengyue4/multica-runtime-code
 Verify the Multica CLI:
 
 ```sh
-docker run --rm --entrypoint multica ghcr.io/tengyue4/multica-runtime-codex:v0.3.6-codex-0.133.0-r3 version
+docker run --rm --entrypoint multica ghcr.io/tengyue4/multica-runtime-codex:v0.3.29-codex-0.142.4-r1 version
 ```
 
 Verify the Codex CLI:
 
 ```sh
-docker run --rm --entrypoint codex ghcr.io/tengyue4/multica-runtime-codex:v0.3.6-codex-0.133.0-r3 --version
+docker run --rm --entrypoint codex ghcr.io/tengyue4/multica-runtime-codex:v0.3.29-codex-0.142.4-r1 --version
 ```
 
 Verify the Codex sandbox helper:
 
 ```sh
-docker run --rm --entrypoint bwrap ghcr.io/tengyue4/multica-runtime-codex:v0.3.6-codex-0.133.0-r3 --version
+docker run --rm --entrypoint bwrap ghcr.io/tengyue4/multica-runtime-codex:v0.3.29-codex-0.142.4-r1 --version
 ```
 
 Verify the GitHub CLI:
 
 ```sh
-docker run --rm --entrypoint gh ghcr.io/tengyue4/multica-runtime-codex:v0.3.6-codex-0.133.0-r3 --version
+docker run --rm --entrypoint gh ghcr.io/tengyue4/multica-runtime-codex:v0.3.29-codex-0.142.4-r1 --version
 ```
 
 Verify the entrypoint fails fast when required runtime env is missing:
 
 ```sh
-docker run --rm ghcr.io/tengyue4/multica-runtime-codex:v0.3.6-codex-0.133.0-r3
+docker run --rm ghcr.io/tengyue4/multica-runtime-codex:v0.3.29-codex-0.142.4-r1
 ```
 
 #### Runtime Configuration
@@ -88,7 +88,7 @@ multica daemon start --foreground --server-url "$MULTICA_SERVER_URL" --daemon-id
 The GitHub Actions workflow at `.github/workflows/publish-codex-runtime.yml` builds `docker/codex.Dockerfile` for `linux/amd64` and `linux/arm64`, logs in to GHCR with `GITHUB_TOKEN`, and publishes:
 
 ```text
-ghcr.io/<owner>/multica-runtime-codex:v0.3.6-codex-0.133.0-r3
+ghcr.io/<owner>/multica-runtime-codex:v0.3.29-codex-0.142.4-r1
 ```
 
 The workflow does not publish a moving `latest` tag.
@@ -99,10 +99,10 @@ The Claude image is a Multica daemon runtime for self-hosted Multica backends us
 
 - Dockerfile: `docker/claude.Dockerfile`
 - Entrypoint: `docker/claude-entrypoint.sh`
-- Base image: `ghcr.io/multica-ai/multica-backend:v0.3.6`
-- Claude Code CLI: `@anthropic-ai/claude-code@2.1.150`
+- Base image: `ghcr.io/multica-ai/multica-backend:v0.3.29`
+- Claude Code CLI: `@anthropic-ai/claude-code@2.1.197`
 - GitHub CLI package: Alpine `github-cli`
-- Published tag: `ghcr.io/tengyue4/multica-runtime-claude:v0.3.6-claude-2.1.150-r2`
+- Published tag: `ghcr.io/tengyue4/multica-runtime-claude:v0.3.29-claude-2.1.197-r1`
 
 The image runs as the non-root `multica` user, keeps `multica` and `claude` on `PATH`, and prepares writable runtime state under:
 
@@ -114,14 +114,14 @@ The image runs as the non-root `multica` user, keeps `multica` and `claude` on `
 ```sh
 docker build \
   -f docker/claude.Dockerfile \
-  --build-arg CLAUDE_CODE_VERSION=2.1.150 \
-  -t ghcr.io/tengyue4/multica-runtime-claude:v0.3.6-claude-2.1.150-r2 .
+  --build-arg CLAUDE_CODE_VERSION=2.1.197 \
+  -t ghcr.io/tengyue4/multica-runtime-claude:v0.3.29-claude-2.1.197-r1 .
 ```
 
 #### Pull
 
 ```sh
-docker pull ghcr.io/tengyue4/multica-runtime-claude:v0.3.6-claude-2.1.150-r2
+docker pull ghcr.io/tengyue4/multica-runtime-claude:v0.3.29-claude-2.1.197-r1
 ```
 
 #### Smoke Tests
@@ -129,25 +129,25 @@ docker pull ghcr.io/tengyue4/multica-runtime-claude:v0.3.6-claude-2.1.150-r2
 Verify the Multica CLI:
 
 ```sh
-docker run --rm --entrypoint multica ghcr.io/tengyue4/multica-runtime-claude:v0.3.6-claude-2.1.150-r2 version
+docker run --rm --entrypoint multica ghcr.io/tengyue4/multica-runtime-claude:v0.3.29-claude-2.1.197-r1 version
 ```
 
 Verify the Claude Code CLI:
 
 ```sh
-docker run --rm --entrypoint claude ghcr.io/tengyue4/multica-runtime-claude:v0.3.6-claude-2.1.150-r2 --version
+docker run --rm --entrypoint claude ghcr.io/tengyue4/multica-runtime-claude:v0.3.29-claude-2.1.197-r1 --version
 ```
 
 Verify the GitHub CLI:
 
 ```sh
-docker run --rm --entrypoint gh ghcr.io/tengyue4/multica-runtime-claude:v0.3.6-claude-2.1.150-r2 --version
+docker run --rm --entrypoint gh ghcr.io/tengyue4/multica-runtime-claude:v0.3.29-claude-2.1.197-r1 --version
 ```
 
 Verify the entrypoint fails fast when required runtime env is missing:
 
 ```sh
-docker run --rm ghcr.io/tengyue4/multica-runtime-claude:v0.3.6-claude-2.1.150-r2
+docker run --rm ghcr.io/tengyue4/multica-runtime-claude:v0.3.29-claude-2.1.197-r1
 ```
 
 #### Runtime Configuration
@@ -177,7 +177,7 @@ multica daemon start --foreground --server-url "$MULTICA_SERVER_URL" --daemon-id
 The GitHub Actions workflow at `.github/workflows/publish-claude-runtime.yml` builds `docker/claude.Dockerfile` for `linux/amd64` and `linux/arm64`, logs in to GHCR with `GITHUB_TOKEN`, and publishes:
 
 ```text
-ghcr.io/tengyue4/multica-runtime-claude:v0.3.6-claude-2.1.150-r2
+ghcr.io/tengyue4/multica-runtime-claude:v0.3.29-claude-2.1.197-r1
 ```
 
 The workflow does not publish a moving `latest` tag.

@@ -24,6 +24,12 @@ The `r2` image revision keeps the same Multica and Claude Code versions and adds
 ghcr.io/tengyue4/multica-runtime-claude:v0.3.6-claude-2.1.150-r2
 ```
 
+The 2026-06-30 dependency refresh updates the Multica base image and Claude Code CLI to their stable/latest verified versions and starts a new image revision series for that version tuple:
+
+```text
+ghcr.io/tengyue4/multica-runtime-claude:v0.3.29-claude-2.1.197-r1
+```
+
 Use an explicit immutable tag that includes the Multica version, Claude Code version, and image revision. Do not publish `latest`.
 
 Keep a separate Claude publish workflow that triggers only when the Claude Dockerfile, Claude entrypoint, or Claude workflow changes.
@@ -32,6 +38,7 @@ Keep a separate Claude publish workflow that triggers only when the Claude Docke
 
 - Claude image rebuilds are reproducible against fixed Multica and Claude Code versions.
 - Operators can see the key runtime compatibility versions from the tag.
+- Dependency refreshes that change the Multica or Claude Code version start at `r1` for the new version tuple.
 - Codex changes do not publish Claude images, and Claude changes do not publish Codex images.
 - Documentation-only changes do not publish images.
 - GitHub CLI auth remains runtime/user-managed; the image only provides the `gh` binary.

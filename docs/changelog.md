@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-06-30 - Runtime Dependency Refresh
+
+- Updated both runtime images to `ghcr.io/multica-ai/multica-backend:v0.3.29`.
+- Updated the Codex runtime image to `@openai/codex@0.142.4` and tagged it as `ghcr.io/<owner>/multica-runtime-codex:v0.3.29-codex-0.142.4-r1`.
+- Updated the Claude runtime image to `@anthropic-ai/claude-code@2.1.197` and tagged it as `ghcr.io/tengyue4/multica-runtime-claude:v0.3.29-claude-2.1.197-r1`.
+- Updated runtime build, smoke-test, runbook, workflow, and ADR documentation for the refreshed dependency set.
+
 ## 2026-05-25 - Runtime GitHub CLI Patch
 
 - Added Alpine `github-cli` to both Codex and Claude runtime images so `gh` is available on `PATH`.
