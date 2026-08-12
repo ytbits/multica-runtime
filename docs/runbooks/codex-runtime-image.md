@@ -9,7 +9,7 @@ From the repository root:
 ```sh
 docker build \
   -f docker/codex.Dockerfile \
-  -t ghcr.io/tengyue4/multica-runtime-codex:v0.3.29-codex-0.142.4-r1 .
+  -t ghcr.io/ytbits/multica-runtime-codex:v0.3.29-codex-0.142.4-r1 .
 ```
 
 ## Smoke Test
@@ -17,31 +17,31 @@ docker build \
 Verify the Multica CLI:
 
 ```sh
-docker run --rm --entrypoint multica ghcr.io/tengyue4/multica-runtime-codex:v0.3.29-codex-0.142.4-r1 version
+docker run --rm --entrypoint multica ghcr.io/ytbits/multica-runtime-codex:v0.3.29-codex-0.142.4-r1 version
 ```
 
 Verify the Codex CLI:
 
 ```sh
-docker run --rm --entrypoint codex ghcr.io/tengyue4/multica-runtime-codex:v0.3.29-codex-0.142.4-r1 --version
+docker run --rm --entrypoint codex ghcr.io/ytbits/multica-runtime-codex:v0.3.29-codex-0.142.4-r1 --version
 ```
 
 Verify the Codex sandbox helper:
 
 ```sh
-docker run --rm --entrypoint bwrap ghcr.io/tengyue4/multica-runtime-codex:v0.3.29-codex-0.142.4-r1 --version
+docker run --rm --entrypoint bwrap ghcr.io/ytbits/multica-runtime-codex:v0.3.29-codex-0.142.4-r1 --version
 ```
 
 Verify the GitHub CLI:
 
 ```sh
-docker run --rm --entrypoint gh ghcr.io/tengyue4/multica-runtime-codex:v0.3.29-codex-0.142.4-r1 --version
+docker run --rm --entrypoint gh ghcr.io/ytbits/multica-runtime-codex:v0.3.29-codex-0.142.4-r1 --version
 ```
 
 Verify required environment validation:
 
 ```sh
-docker run --rm ghcr.io/tengyue4/multica-runtime-codex:v0.3.29-codex-0.142.4-r1
+docker run --rm ghcr.io/ytbits/multica-runtime-codex:v0.3.29-codex-0.142.4-r1
 ```
 
 The container should exit before daemon startup and report the first missing required environment variable.

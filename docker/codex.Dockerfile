@@ -5,7 +5,7 @@ ARG CODEX_VERSION=0.142.4
 
 LABEL org.opencontainers.image.title="Multica Codex Runtime"
 LABEL org.opencontainers.image.description="Codex-first Multica daemon runtime image for Kubernetes-hosted agents"
-LABEL org.opencontainers.image.source="https://github.com/tengyue4/multica-runtime"
+LABEL org.opencontainers.image.source="https://github.com/ytbits/multica-runtime"
 
 RUN apk add --no-cache \
     bash \
