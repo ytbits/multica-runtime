@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-08-11 - GitHub Owner Documentation Cleanup
+
+- Updated active GHCR examples and accepted image-contract coordinates to the current `ytbits` owner.
+- Updated both runtime images' OCI source labels to the current GitHub repository URL.
+
 ## 2026-06-30 - Runtime Dependency Refresh
 
 - Updated both runtime images to `ghcr.io/multica-ai/multica-backend:v0.3.29`.

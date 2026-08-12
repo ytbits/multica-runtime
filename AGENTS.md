@@ -61,7 +61,7 @@ The second concrete image contract is the Claude Code Kubernetes runtime image.
 - Claude Code CLI package: `@anthropic-ai/claude-code@2.1.197`
 - GitHub CLI package: Alpine `github-cli`
 - Canonical image tag: `v0.3.29-claude-2.1.197-r1`
-- Published image name: `ghcr.io/tengyue4/multica-runtime-claude:v0.3.29-claude-2.1.197-r1`
+- Published image name: `ghcr.io/ytbits/multica-runtime-claude:v0.3.29-claude-2.1.197-r1`
 
 The image must run as the non-root `multica` user and must not bake runtime secrets into the image. Runtime secrets belong in Kubernetes, Vault, or an equivalent runtime secret source.
 
